@@ -6,15 +6,15 @@
 
 | Темная тема (Bento Grid) | Светлая тема |
 | :---: | :---: |
-| ![Dark Theme](docs/screenshots/01-dashboard-dark-desktop.png) | ![Light Theme](docs/screenshots/02-dashboard-light-theme.png) |
+| ![Dark Theme](docs/screenshots/01-dashboard-dark-desktop.PNG) | ![Light Theme](docs/screenshots/02-dashboard-light-theme.PNG) |
 
 | 3D Таро и Кубик D6 | Explainable AI и Веса |
 | :---: | :---: |
-| ![Tarot & Dice](docs/screenshots/03-mystic-tarot-and-dice.png) | ![Explainable AI](docs/screenshots/04-news-explainable-ai.png) |
+| ![Tarot & Dice](docs/screenshots/03-mystic-tarot-and-dice.PNG) | ![Explainable AI](docs/screenshots/04-news-explainable-ai.PNG) |
 
 | Настройка весов | Мобильная адаптация (375px) |
 | :---: | :---: |
-| ![Weights Modal](docs/screenshots/05-weights-and-profile-modals.png) | ![Mobile](docs/screenshots/06-mobile-responsive-375px.png) |
+| ![Weights Modal](docs/screenshots/05-weights-and-profile-modals.PNG) | ![Mobile](docs/screenshots/06-mobile-responsive-375px.PNG) |
 
 ---
 
@@ -68,7 +68,7 @@ PersonalDashboard/
 
 ### Вариант 2: Запуск через CLI
 ```bash
-git clone <URL_вашего_репозитория>
+git clone https://github.com/Kozulin-Dev/auradash-personal-dashboard.git
 cd PersonalDashboard/PersonalDashboard
 dotnet restore
 dotnet run --launch-profile https
