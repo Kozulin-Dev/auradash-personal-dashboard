@@ -12,9 +12,9 @@
 | :---: | :---: |
 | ![Tarot & Dice](docs/screenshots/03-mystic-tarot-and-dice.PNG) | ![Explainable AI](docs/screenshots/04-news-explainable-ai.PNG) |
 
-| Настройка весов | Мобильная адаптация (375px) |
+| Настройка весов | Мобильная адаптация (390px) |
 | :---: | :---: |
-| ![Weights Modal](docs/screenshots/05-weights-and-profile-modals.PNG) | ![Mobile](docs/screenshots/06-mobile-responsive-375px.PNG) |
+| ![Weights Modal](docs/screenshots/05-weights-and-profile-modals.PNG) | ![Mobile](docs/screenshots/06-mobile-responsive-390px.PNG) |
 
 ---
 
