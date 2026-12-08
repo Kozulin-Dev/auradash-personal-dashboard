@@ -1,0 +1,710 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraDash — Персональный Bento-дашборд</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Modular CSS Architecture -->
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ======================== TOPBAR ======================== -->
+        <header class="topbar">
+            <div class="topbar-brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <i data-lucide="layout-grid" width="20" height="20"></i>
+                </div>
+                <div class="brand-title-wrap">
+                    <h1 class="brand-title">AuraDash</h1>
+                    <p class="brand-subtitle" id="header-date-subtitle">Персональный дашборд: календарь, привычки и умные новости</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="pill pill--live" id="api-status-pill" aria-live="polite">
+                    <span class="status-dot"></span>
+                    <span class="btn-label-hide-xs">SQLite Sync</span>
+                </span>
+
+                <button type="button" class="btn btn-secondary btn-icon" id="btn-theme-toggle" aria-label="Переключить светлую и темную тему" title="Сменить тему">
+                    <span class="icon-moon"><i data-lucide="moon" width="17" height="17"></i></span>
+                    <span class="icon-sun"><i data-lucide="sun" width="17" height="17"></i></span>
+                </button>
+
+                <button type="button" class="btn btn-primary btn-sm" id="btn-header-profile">
+                    <i data-lucide="sliders-horizontal" width="15" height="15"></i>
+                    <span class="btn-label-hide-xs">Профиль</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ======================== BENTO GRID ======================== -->
+        <main class="bento-grid">
+
+            <!-- ========== ПЛИТКА 1: ПРОФИЛЬ И АСТРОЛОГИЯ ========== -->
+            <section class="bento-card bento-tile--profile" aria-labelledby="tile-profile-title">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge">
+                            <i data-lucide="user-round" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title" id="tile-profile-title">Профиль и астро-профиль</h2>
+                            <p class="card-subtitle">Возраст, знак и ваши интересы</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-edit-profile">
+                        <i data-lucide="pencil" width="14" height="14"></i>
+                        <span>Настроить</span>
+                    </button>
+                </div>
+
+                <div class="profile-hero">
+                    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">П</div>
+                    <div class="profile-identity">
+                        <div class="profile-name" id="profile-name">Пользователь</div>
+                        <div class="profile-meta" id="profile-birthdate">Дата рождения не указана</div>
+                    </div>
+                </div>
+
+                <div class="age-kpi-grid tabular-nums" aria-label="Точный возраст">
+                    <div class="age-kpi-box">
+                        <span class="age-kpi-value" id="age-years">—</span>
+                        <span class="age-kpi-label">лет</span>
+                    </div>
+                    <div class="age-kpi-box">
+                        <span class="age-kpi-value" id="age-months">—</span>
+                        <span class="age-kpi-label">месяцев</span>
+                    </div>
+                    <div class="age-kpi-box">
+                        <span class="age-kpi-value" id="age-days">—</span>
+                        <span class="age-kpi-label">дней</span>
+                    </div>
+                </div>
+
+                <div class="zodiac-banner" id="zodiac-banner">
+                    <div class="zodiac-left">
+                        <div class="zodiac-symbol" id="zodiac-symbol">✨</div>
+                        <div>
+                            <div class="zodiac-name" id="zodiac-name">Знак не определен</div>
+                            <div class="zodiac-sub" id="zodiac-element">Укажите дату рождения</div>
+                        </div>
+                    </div>
+                    <span class="pill pill--indigo">Астро</span>
+                </div>
+
+                <div>
+                    <div class="interests-section-title">Выбранные интересы</div>
+                    <div class="interest-tags" id="profile-interests">
+                        <span class="interest-tag">💻 IT и разработка</span>
+                        <span class="interest-tag">🔬 Наука и космос</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== ПЛИТКА 2: КАЛЕНДАРЬ И ТРЕКЕР ПРИВЫЧЕК ========== -->
+            <section class="bento-card bento-tile--habits" aria-labelledby="tile-habits-title">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge card-icon-badge--emerald">
+                            <i data-lucide="calendar-check-2" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title" id="tile-habits-title">Календарь и трекер привычек</h2>
+                            <p class="card-subtitle">Отметки привязаны к выбранной дате</p>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-add-habit">
+                            <i data-lucide="plus" width="15" height="15"></i>
+                            <span>Новая привычка</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="habits-workspace">
+                    <!-- Интерактивный мини-календарь -->
+                    <aside class="calendar-panel" aria-label="Интерактивный календарь">
+                        <div class="calendar-header">
+                            <span class="calendar-month-label" id="calendar-month-label">май 2025</span>
+                            <div class="calendar-nav">
+                                <button type="button" class="btn btn-ghost btn-icon" id="btn-cal-prev" aria-label="Предыдущий месяц">
+                                    <i data-lucide="chevron-left" width="16" height="16"></i>
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btn-cal-today">Сегодня</button>
+                                <button type="button" class="btn btn-ghost btn-icon" id="btn-cal-next" aria-label="Следующий месяц">
+                                    <i data-lucide="chevron-right" width="16" height="16"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-weekdays" aria-hidden="true">
+                            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                        </div>
+
+                        <div class="calendar-grid tabular-nums" id="calendar-grid" role="grid">
+                            <!-- Превью для Фазы 5 (будет динамически рендериться в Фазе 6) -->
+                            <button type="button" class="cal-day cal-day--outside">28</button>
+                            <button type="button" class="cal-day cal-day--outside">29</button>
+                            <button type="button" class="cal-day cal-day--outside">30</button>
+                            <button type="button" class="cal-day">1<span class="cal-day-dot"></span></button>
+                            <button type="button" class="cal-day">2<span class="cal-day-dot"></span></button>
+                            <button type="button" class="cal-day">3</button>
+                            <button type="button" class="cal-day">4</button>
+                            <button type="button" class="cal-day">5<span class="cal-day-dot"></span></button>
+                            <button type="button" class="cal-day">6</button>
+                            <button type="button" class="cal-day">7<span class="cal-day-dot"></span></button>
+                            <button type="button" class="cal-day">8</button>
+                            <button type="button" class="cal-day">9</button>
+                            <button type="button" class="cal-day cal-day--today cal-day--selected">10<span class="cal-day-dot"></span></button>
+                            <button type="button" class="cal-day">11</button>
+                        </div>
+                    </aside>
+
+                    <!-- Список привычек на выбранный день -->
+                    <div class="habits-panel">
+                        <div class="habits-progress-wrap">
+                            <div class="habits-progress-meta">
+                                <span id="habits-selected-date-label">Сегодня, 10 мая</span>
+                                <span class="tabular-nums" id="habits-progress-text">1 / 2 (50%)</span>
+                            </div>
+                            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="habits-progressbar">
+                                <div class="progress-fill" id="habits-progress-fill" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Скелетон загрузки привычек -->
+                        <div class="skeleton-stack" id="habits-skeleton" hidden>
+                            <div class="skeleton-card">
+                                <div class="skeleton-line skeleton-line--title"></div>
+                                <div class="skeleton-line skeleton-line--short"></div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-line skeleton-line--title"></div>
+                                <div class="skeleton-line skeleton-line--short"></div>
+                            </div>
+                        </div>
+
+                        <!-- Пустое состояние привычек -->
+                        <div class="empty-state" id="habits-empty" hidden>
+                            <div class="empty-state-icon">
+                                <i data-lucide="sparkles" width="22" height="22"></i>
+                            </div>
+                            <div class="empty-state-title">Привычек пока нет</div>
+                            <p class="empty-state-desc">Создайте первую полезную привычку и начните собирать ежедневные стрики.</p>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-empty-add-habit">
+                                <i data-lucide="plus" width="14" height="14"></i>
+                                <span>Добавить привычку</span>
+                            </button>
+                        </div>
+
+                        <!-- Список привычек (превью для Фазы 5) -->
+                        <div class="habits-list" id="habits-list">
+                            <article class="habit-item is-completed">
+                                <div class="habit-main">
+                                    <button type="button" class="habit-checkbox" aria-label="Отметить привычку">
+                                        <i data-lucide="check" width="14" height="14"></i>
+                                    </button>
+                                    <div class="habit-icon-pill">💧</div>
+                                    <div class="habit-text">
+                                        <div class="habit-title">Стакан воды утром</div>
+                                        <div class="habit-desc">Сразу после пробуждения</div>
+                                    </div>
+                                </div>
+                                <div class="habit-meta-actions">
+                                    <span class="streak-badge tabular-nums" title="Текущая серия дней">🔥 5 дн.</span>
+                                    <button type="button" class="btn btn-danger-ghost" aria-label="Удалить привычку">
+                                        <i data-lucide="trash-2" width="15" height="15"></i>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <article class="habit-item">
+                                <div class="habit-main">
+                                    <button type="button" class="habit-checkbox" aria-label="Отметить привычку">
+                                        <i data-lucide="check" width="14" height="14"></i>
+                                    </button>
+                                    <div class="habit-icon-pill">📚</div>
+                                    <div class="habit-text">
+                                        <div class="habit-title">Чтение технической литературы</div>
+                                        <div class="habit-desc">Минимум 20 минут в тишине</div>
+                                    </div>
+                                </div>
+                                <div class="habit-meta-actions">
+                                    <span class="streak-badge tabular-nums" title="Текущая серия дней">🔥 2 дн.</span>
+                                    <button type="button" class="btn btn-danger-ghost" aria-label="Удалить привычку">
+                                        <i data-lucide="trash-2" width="15" height="15"></i>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== ПЛИТКА 3: МИСТИЧЕСКИЙ И РАЗВЛЕКАТЕЛЬНЫЙ БЛОК ========== -->
+            <section class="bento-card bento-tile--mystic" aria-labelledby="tile-mystic-title">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge card-icon-badge--amber">
+                            <i data-lucide="sparkles" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title" id="tile-mystic-title">Мистический уголок</h2>
+                            <p class="card-subtitle">Настрой дня, гороскоп, Таро и кубик</p>
+                        </div>
+                    </div>
+                    <span class="pill pill--warn" title="Развлекательный функционал не является руководством к действию">
+                        <i data-lucide="info" width="12" height="12"></i>
+                        <span>Только для развлечения</span>
+                    </span>
+                </div>
+
+                <div class="mystic-stack">
+                    <!-- Аффирмация -->
+                    <div class="affirmation-box">
+                        <div class="mystic-box-label">
+                            <span>Психологическая установка дня</span>
+                            <span class="pill pill--indigo" id="affirmation-focus">Фокус</span>
+                        </div>
+                        <p class="affirmation-quote" id="affirmation-text">«Маленькие ежедневные шаги неизбежно приводят меня к большим результатам.»</p>
+                    </div>
+
+                    <!-- Персональный гороскоп -->
+                    <div class="horoscope-box">
+                        <div class="mystic-box-label">
+                            <span>Гороскоп на выбранный день</span>
+                            <span id="horoscope-zodiac-tag">Entertainment Only</span>
+                        </div>
+                        <p class="horoscope-text" id="horoscope-text">Укажите дату рождения в профиле, чтобы получать персональный гороскоп на каждый день (только для развлечения).</p>
+                    </div>
+                </div>
+
+                <!-- Таро (3D Flip) + Кубик D6 (3D Cube) -->
+                <div class="mystic-interactive-grid">
+                    <!-- 3D Таро -->
+                    <div class="tarot-scene">
+                        <div class="tarot-card" id="tarot-card">
+                            <!-- Рубашка карты (начальное состояние) -->
+                            <div class="tarot-face tarot-face--back">
+                                <div class="tarot-arcana-num">Карта дня • 1 в день</div>
+                                <div class="tarot-ornament" aria-hidden="true">🌙</div>
+                                <div>
+                                    <div class="tarot-card-name">Старший Аркан Таро</div>
+                                    <p class="card-subtitle" style="color: #fde68a; margin-top: 4px;">Сфокусируйтесь на вопросе дня и откройте карту</p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-draw-tarot">
+                                    <i data-lucide="wand-sparkles" width="15" height="15"></i>
+                                    <span>Вытянуть карту</span>
+                                </button>
+                            </div>
+
+                            <!-- Лицевая сторона карты (после переворота на 180°) -->
+                            <div class="tarot-face tarot-face--front">
+                                <div class="tarot-front-top">
+                                    <span class="tarot-arcana-num" id="tarot-arcana">Аркан XVII</span>
+                                    <span class="pill pill--warn" id="tarot-lock-badge">Открыта сегодня</span>
+                                </div>
+                                <div class="tarot-card-head">
+                                    <span class="tarot-card-symbol" id="tarot-symbol">⭐</span>
+                                    <div>
+                                        <div class="tarot-card-name" id="tarot-name">Звезда</div>
+                                        <div class="tarot-card-keywords" id="tarot-keywords">Вдохновение, надежда, ориентир</div>
+                                    </div>
+                                </div>
+                                <p class="tarot-card-meaning" id="tarot-meaning">Светлый период ясности и веры в выбранное направление.</p>
+                                <div class="tarot-card-advice" id="tarot-advice">Совет: держите перед глазами долгосрочную цель.</div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-tarot">
+                                    <i data-lucide="rotate-ccw" width="14" height="14"></i>
+                                    <span>Сбросить карту</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Кубик D6 -->
+                    <div class="dice-panel">
+                        <div class="mystic-box-label" style="margin: 0; width: 100%;">
+                            <span>Кубик D6</span>
+                            <span class="tabular-nums" id="dice-result-value">Грань: —</span>
+                        </div>
+
+                        <div class="dice-stage" aria-live="polite">
+                            <div class="dice-tilt">
+                                <div class="dice-cube" id="dice-cube" data-value="5">
+                                    <div class="dice-core dice-core--1" aria-hidden="true"></div>
+                                    <div class="dice-core dice-core--2" aria-hidden="true"></div>
+                                    <div class="dice-core dice-core--3" aria-hidden="true"></div>
+                                    <div class="dice-core dice-core--4" aria-hidden="true"></div>
+                                    <div class="dice-core dice-core--5" aria-hidden="true"></div>
+                                    <div class="dice-core dice-core--6" aria-hidden="true"></div>
+                                    <!-- Face 1 -->
+                                    <div class="dice-face dice-face--1">
+                                        <span class="pip pip--c"></span>
+                                    </div>
+                                    <!-- Face 2 -->
+                                    <div class="dice-face dice-face--2">
+                                        <span class="pip pip--tl"></span><span class="pip pip--br"></span>
+                                    </div>
+                                    <!-- Face 3 -->
+                                    <div class="dice-face dice-face--3">
+                                        <span class="pip pip--tl"></span><span class="pip pip--c"></span><span class="pip pip--br"></span>
+                                    </div>
+                                    <!-- Face 4 -->
+                                    <div class="dice-face dice-face--4">
+                                        <span class="pip pip--tl"></span><span class="pip pip--tr"></span>
+                                        <span class="pip pip--bl"></span><span class="pip pip--br"></span>
+                                    </div>
+                                    <!-- Face 5 -->
+                                    <div class="dice-face dice-face--5">
+                                        <span class="pip pip--tl"></span><span class="pip pip--tr"></span>
+                                        <span class="pip pip--c"></span>
+                                        <span class="pip pip--bl"></span><span class="pip pip--br"></span>
+                                    </div>
+                                    <!-- Face 6 -->
+                                    <div class="dice-face dice-face--6">
+                                        <span class="pip pip--tl"></span><span class="pip pip--tr"></span>
+                                        <span class="pip pip--ml"></span><span class="pip pip--mr"></span>
+                                        <span class="pip pip--bl"></span><span class="pip pip--br"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="dice-interpretation" id="dice-interpretation">Бросьте кубик для случайного решения дня.</p>
+
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-roll-dice" style="width: 100%;">
+                            <i data-lucide="dices" width="15" height="15"></i>
+                            <span>Бросить кубик</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== ПЛИТКА 4: УМНАЯ ЛЕНТА НОВОСТЕЙ & EXPLAINABLE AI ========== -->
+            <section class="bento-card bento-tile--news" aria-labelledby="tile-news-title">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <div class="card-icon-badge card-icon-badge--violet">
+                            <i data-lucide="newspaper" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title" id="tile-news-title">Интеллектуальная лента новостей</h2>
+                            <p class="card-subtitle">Персонализация по интересам и весам реакций</p>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <span class="pill pill--live" id="news-source-badge">
+                            <span class="status-dot"></span>
+                            <span>RSS Live</span>
+                        </span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-view-weights" title="Посмотреть текущие веса интересов">
+                            <i data-lucide="bar-chart-3" width="14" height="14"></i>
+                            <span>Веса</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-news" title="Обновить ленту новостей">
+                            <i data-lucide="refresh-cw" width="14" height="14"></i>
+                            <span>Обновить</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Graceful Degradation / Error State Banner -->
+                <div class="news-alert-banner" id="news-alert-banner" role="alert" hidden>
+                    <div class="news-alert-info">
+                        <i data-lucide="alert-triangle" width="16" height="16"></i>
+                        <span id="news-alert-text">Часть источников временно недоступна.</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-news-retry">Повторить</button>
+                </div>
+
+                <!-- Скелетоны новостей (Shimmer) -->
+                <div class="skeleton-stack" id="news-skeleton" hidden>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-line--short"></div>
+                        <div class="skeleton-line skeleton-line--title"></div>
+                        <div class="skeleton-line skeleton-line--full"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-line--short"></div>
+                        <div class="skeleton-line skeleton-line--title"></div>
+                        <div class="skeleton-line skeleton-line--full"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-line--short"></div>
+                        <div class="skeleton-line skeleton-line--title"></div>
+                        <div class="skeleton-line skeleton-line--full"></div>
+                    </div>
+                </div>
+
+                <!-- Пустое / Офлайн состояние новостей -->
+                <div class="empty-state" id="news-empty" hidden>
+                    <div class="empty-state-icon">
+                        <i data-lucide="wifi-off" width="22" height="22"></i>
+                    </div>
+                    <div class="empty-state-title">Новости временно недоступны</div>
+                    <p class="empty-state-desc">Не удалось получить данные от RSS-источников. Проверьте подключение и повторите запрос.</p>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-news-empty-retry">
+                        <i data-lucide="refresh-cw" width="14" height="14"></i>
+                        <span>Повторить загрузку</span>
+                    </button>
+                </div>
+
+                <!-- Лента новостей (превью для Фазы 5) -->
+                <div class="news-list" id="news-list">
+                    <article class="news-card">
+                        <div class="news-card-top">
+                            <div class="news-meta-left">
+                                <span class="pill pill--indigo">💻 IT и разработка</span>
+                                <span class="news-source">Хабр</span>
+                                <span>• 25 мин назад</span>
+                            </div>
+                            <span class="news-score-pill tabular-nums" title="Итоговый скор релевантности">⚡ 1.72</span>
+                        </div>
+
+                        <a href="#news-preview" class="news-title-link">
+                            Архитектура высоконагруженных систем на .NET 8: бенчмарки и оптимизация памяти
+                        </a>
+                        <p class="news-summary">
+                            Практический разбор Span&lt;T&gt;, пулинга объектов и настройки EF Core для снижения аллокаций в production-сервисах.
+                        </p>
+
+                        <div class="news-card-footer">
+                            <button type="button" class="explain-toggle-btn" aria-expanded="false">
+                                <i data-lucide="brain-circuit" width="14" height="14"></i>
+                                <span>Почему это показано мне?</span>
+                            </button>
+
+                            <div class="feedback-group">
+                                <button type="button" class="feedback-btn feedback-btn--like" aria-pressed="false">
+                                    <i data-lucide="thumbs-up" width="13" height="13"></i>
+                                    <span>Интересно</span>
+                                </button>
+                                <button type="button" class="feedback-btn feedback-btn--dislike" aria-pressed="false">
+                                    <i data-lucide="thumbs-down" width="13" height="13"></i>
+                                    <span>Не интересно</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="explain-drawer">
+                            <div>Высокий вес интереса «IT и разработка» (+40%), отмечено похожих: 3</div>
+                            <div class="explain-metrics tabular-nums">
+                                <span>Вес категории: 1.40</span>
+                                <span>• Свежесть: +0.32</span>
+                                <span>• Лайков в теме: 3</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-card-top">
+                            <div class="news-meta-left">
+                                <span class="pill">🔬 Наука и космос</span>
+                                <span class="news-source">N+1</span>
+                                <span>• 1 ч назад</span>
+                            </div>
+                            <span class="news-score-pill tabular-nums">⚡ 1.54</span>
+                        </div>
+
+                        <a href="#news-preview" class="news-title-link">
+                            Новые данные телескопа «Джеймс Уэбб» уточнили состав атмосферы экзопланеты
+                        </a>
+                        <p class="news-summary">
+                            Спектроскопический анализ выявил следы водяного пара и метана на расстоянии 120 световых лет.
+                        </p>
+
+                        <div class="news-card-footer">
+                            <button type="button" class="explain-toggle-btn" aria-expanded="false">
+                                <i data-lucide="brain-circuit" width="14" height="14"></i>
+                                <span>Почему это показано мне?</span>
+                            </button>
+
+                            <div class="feedback-group">
+                                <button type="button" class="feedback-btn feedback-btn--like" aria-pressed="false">
+                                    <i data-lucide="thumbs-up" width="13" height="13"></i>
+                                    <span>Интересно</span>
+                                </button>
+                                <button type="button" class="feedback-btn feedback-btn--dislike" aria-pressed="false">
+                                    <i data-lucide="thumbs-down" width="13" height="13"></i>
+                                    <span>Не интересно</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- ======================== FOOTER ======================== -->
+        <footer class="app-footer">
+            <span>AuraDash • ASP.NET Core Web API + SQLite + Native Bento UI</span>
+            <div class="footer-links">
+                <a href="/swagger" target="_blank" rel="noopener noreferrer" class="footer-link">
+                    <i data-lucide="braces" width="14" height="14"></i>
+                    <span>Swagger API Docs</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ======================== MODAL 1: ПРОФИЛЬ И ИНТЕРЕСЫ ======================== -->
+    <div class="modal-overlay" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-profile-title">Настройка профиля и интересов</h3>
+                <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-profile" aria-label="Закрыть окно">
+                    <i data-lucide="x" width="18" height="18"></i>
+                </button>
+            </div>
+
+            <form id="form-profile" novalidate>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="input-display-name">Ваше имя</label>
+                        <input type="text" class="form-control" id="input-display-name" maxlength="100" required placeholder="Например, Алексей">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="input-birth-date">Дата рождения</label>
+                        <input type="date" class="form-control" id="input-birth-date" min="1900-01-01">
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label">Сферы интересов (влияют на стартовые веса новостей)</span>
+                        <div class="chip-picker" id="modal-interests-grid">
+                            <button type="button" class="chip-option is-selected">💻 IT и разработка</button>
+                            <button type="button" class="chip-option">🚀 Технологии и гаджеты</button>
+                            <button type="button" class="chip-option is-selected">🔬 Наука и космос</button>
+                            <button type="button" class="chip-option">🌍 Мир и события</button>
+                            <button type="button" class="chip-option">📈 Бизнес и финансы</button>
+                            <button type="button" class="chip-option">🎨 Дизайн и UX</button>
+                        </div>
+                    </div>
+
+                    <div class="form-error" id="profile-form-error" hidden></div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close-modal="modal-profile">Отмена</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-profile">Сохранить профиль</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== MODAL 2: НОВАЯ ПРИВЫЧКА ======================== -->
+    <div class="modal-overlay" id="modal-habit" role="dialog" aria-modal="true" aria-labelledby="modal-habit-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-habit-title">Создать привычку</h3>
+                <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-habit" aria-label="Закрыть окно">
+                    <i data-lucide="x" width="18" height="18"></i>
+                </button>
+            </div>
+
+            <form id="form-habit" novalidate>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="input-habit-title">Название привычки</label>
+                        <input type="text" class="form-control" id="input-habit-title" maxlength="120" required placeholder="Например, Утренняя зарядка 15 мин">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="input-habit-desc">Краткое описание (необязательно)</label>
+                        <input type="text" class="form-control" id="input-habit-desc" maxlength="400" placeholder="Растяжка и разминка перед работой">
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label">Иконка</span>
+                        <div class="chip-picker" id="habit-icon-picker">
+                            <button type="button" class="chip-option is-selected" data-icon="✨">✨</button>
+                            <button type="button" class="chip-option" data-icon="💧">💧</button>
+                            <button type="button" class="chip-option" data-icon="🏃">🏃</button>
+                            <button type="button" class="chip-option" data-icon="📚">📚</button>
+                            <button type="button" class="chip-option" data-icon="🧘">🧘</button>
+                            <button type="button" class="chip-option" data-icon="💻">💻</button>
+                            <button type="button" class="chip-option" data-icon="🥗">🥗</button>
+                            <button type="button" class="chip-option" data-icon="🌙">🌙</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label">Цветовой акцент</span>
+                        <div class="color-swatches" id="habit-color-picker">
+                            <button type="button" class="color-swatch is-selected" data-color="#6366F1" style="background: #6366F1;" aria-label="Индиго"></button>
+                            <button type="button" class="color-swatch" data-color="#8B5CF6" style="background: #8B5CF6;" aria-label="Фиолетовый"></button>
+                            <button type="button" class="color-swatch" data-color="#10B981" style="background: #10B981;" aria-label="Изумрудный"></button>
+                            <button type="button" class="color-swatch" data-color="#F59E0B" style="background: #F59E0B;" aria-label="Янтарный"></button>
+                            <button type="button" class="color-swatch" data-color="#EC4899" style="background: #EC4899;" aria-label="Розовый"></button>
+                            <button type="button" class="color-swatch" data-color="#06B6D4" style="background: #06B6D4;" aria-label="Бирюзовый"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-error" id="habit-form-error" hidden></div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close-modal="modal-habit">Отмена</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-habit">Создать привычку</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== MODAL 3: ПРОФИЛЬ ВЕСОВ РЕКОМЕНДАЦИЙ ======================== -->
+    <div class="modal-overlay" id="modal-weights" role="dialog" aria-modal="true" aria-labelledby="modal-weights-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-weights-title">Веса рекомендательной системы</h3>
+                <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-weights" aria-label="Закрыть окно">
+                    <i data-lucide="x" width="18" height="18"></i>
+                </button>
+            </div>
+
+            <p class="card-subtitle">
+                Текущие веса категорий рассчитываются из выбранных вами интересов и ваших отметок «Интересно» (+0.3) / «Не интересно» (-0.4).
+            </p>
+
+            <div class="weights-list" id="weights-list">
+                <div class="weight-row">
+                    <div class="weight-row-top">
+                        <span>💻 IT и разработка</span>
+                        <span class="tabular-nums">1.40 (+40%)</span>
+                    </div>
+                    <div class="weight-bar-track">
+                        <div class="weight-bar-fill" style="width: 35%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn btn-secondary" id="btn-modal-reset-weights">
+                    <i data-lucide="rotate-ccw" width="14" height="14"></i>
+                    <span>Сбросить к дефолтным</span>
+                </button>
+                <button type="button" class="btn btn-primary" data-close-modal="modal-weights">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== TOAST NOTIFICATIONS ======================== -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Подключение модульной ES6+ архитектуры (Фаза 6) -->
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>
