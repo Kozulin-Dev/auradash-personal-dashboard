@@ -2,6 +2,20 @@
 
 Адаптивный персональный веб-кабинет в стиле **Bento Grid** (эстетика Linear / Apple / Vercel), объединяющий астро-профиль пользователя, интерактивный календарь с трекером привычек, мистический блок развлечений и интеллектуальную ленту новостей из реальных RSS-источников с адаптивным скорингом и объяснимыми рекомендациями (**Explainable AI**).
 
+## Скриншоты интерфейса
+
+| Темная тема (Bento Grid) | Светлая тема |
+| :---: | :---: |
+| ![Dark Theme](docs/screenshots/01-dashboard-dark-desktop.png) | ![Light Theme](docs/screenshots/02-dashboard-light-theme.png) |
+
+| 3D Таро и Кубик D6 | Explainable AI и Веса |
+| :---: | :---: |
+| ![Tarot & Dice](docs/screenshots/03-mystic-tarot-and-dice.png) | ![Explainable AI](docs/screenshots/04-news-explainable-ai.png) |
+
+| Настройка весов | Мобильная адаптация (375px) |
+| :---: | :---: |
+| ![Weights Modal](docs/screenshots/05-weights-and-profile-modals.png) | ![Mobile](docs/screenshots/06-mobile-responsive-375px.png) |
+
 ---
 
 ## 1. Архитектура и выбор стека
